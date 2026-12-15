@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 / 注册 - 闲淘二手</title>
+<meta name="description" content="登录后可以下单、充值、查看订单，管理员可进入后台管理账号。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d5f47'/%3E%3Cpath d='M9 11h14l-1.4 12.2a2 2 0 0 1-2 1.8H12.4a2 2 0 0 1-2-1.8L9 11z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13 11V9a3 3 0 0 1 6 0v2' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="login">
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar-left"><span>登录 / 注册 · 账号数据存在本机浏览器</span></div>
+    <div class="topbar-left">
+      <a href="index.html">回首页</a>
+      <span>·</span>
+      <a href="admin.html" data-admin-only>后台管理</a>
+      <span>·</span>
+      <span class="topbar-user" data-top-user></span>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 8h16l-1.3 11.2a2 2 0 0 1-2 1.8H7.3a2 2 0 0 1-2-1.8L4 8z"/>
+          <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+        </svg>
+      </span>
+      <span class="brand-name">闲淘二手<span class="brand-sub">CAMPUS MARKET</span></span>
+    </a>
+
+    <form class="search" id="searchForm" role="search" action="index.html">
+      <input type="text" id="searchInput" placeholder="搜鼠标、教材、耳机…" aria-label="搜索闲置">
+      <button class="search-btn" type="submit">搜索</button>
+    </form>
+
+    <nav class="nav" aria-label="主导航">
+      <a class="nav-link" href="index.html">首页</a>
+      <a class="nav-link" href="orders.html">订单</a>
+      <a class="nav-link" href="wallet.html">钱包</a>
+      <a class="nav-link nav-fav" href="#" data-open-fav>收藏<span class="count-dot" data-fav-count style="display:none">0</span></a>
+      <a class="nav-link" href="login.html" data-nav-user>登录</a>
+      <a class="btn-publish" href="publish.html">发布闲置</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="auth">
+      <section class="auth-side">
+        <div class="auth-intro">
+          <span class="eyebrow"><i></i>一个账号，搞定买卖两头</span>
+          <h1 class="auth-title">登录之后，<br>闲置才<em>真正流通</em></h1>
+          <p class="auth-sub">
+            用余额下单、去「我的订单」确认收货、在充值中心扫码充值。
+            后台管理只对站长账号开放，普通账号使用前台全部功能。
+          </p>
+        </div>
+        <ul class="tips">
+          <li>两个演示账号可以直接点「填入」，不用手打。</li>
+          <li>注册的新账号余额是 0，先去充值中心加钱再下单。</li>
+          <li>登录状态存在浏览器本地，换设备要重新登录。</li>
+        </ul>
+
+        <div class="demo-accounts">
+          <div class="demo-acc">
+            <div><b>张同学</b><em>zhang / 123456 · 余额 ¥100</em></div>
+            <button class="act" type="button" data-fill="zhang/123456">填入</button>
+          </div>
+          <div class="demo-acc">
+            <div><b>李同学</b><em>li / 123456 · 余额 ¥38</em></div>
+            <button class="act" type="button" data-fill="li/123456">填入</button>
+          </div>
+          <div class="demo-acc is-admin">
+            <div><b>站长账号</b><em>不进公开演示 · 只有它能进后台</em></div>
+            <span class="act" style="cursor:default;opacity:.55">私密</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab on" type="button" data-auth-tab="login">登录</button>
+          <button class="auth-tab" type="button" data-auth-tab="reg">注册新账号</button>
+        </div>
+
+        <p class="auth-who" id="loginWho"></p>
+        <p class="auth-tip" id="loginTip" style="display:none"></p>
+
+        <div data-auth-pane="login">
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <label for="loginAccount">账号</label>
+              <input class="input" id="loginAccount" type="text" autocomplete="username" placeholder="例如 zhang">
+            </div>
+            <div class="field">
+              <label for="loginPwd">密码</label>
+              <input class="input" id="loginPwd" type="password" autocomplete="current-password" placeholder="演示账号密码见左侧">
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">登录</button>
+              <button class="btn btn-ghost" type="button" id="loginLogout">退出当前账号</button>
+            </div>
+          </form>
+        </div>
+
+        <div data-auth-pane="reg" style="display:none">
+          <form id="regForm" novalidate>
+            <div class="field">
+              <label for="regNick">昵称</label>
+              <input class="input" id="regNick" type="text" maxlength="12" placeholder="同学怎么称呼你">
+            </div>
+            <div class="field">
+              <label for="regAccount">登录账号</label>
+              <input class="input" id="regAccount" type="text" maxlength="20" placeholder="英文或数字，2 位以上">
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="regPwd">密码</label>
+                <input class="input" id="regPwd" type="password" autocomplete="new-password" placeholder="至少 4 位">
+              </div>
+              <div class="field">
+                <label for="regPwd2">确认密码</label>
+                <input class="input" id="regPwd2" type="password" autocomplete="new-password" placeholder="再输一次">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">注册并登录</button>
+              <a class="btn btn-ghost" href="index.html">先去逛逛</a>
+            </div>
+          </form>
+        </div>
+
+        <p class="hint" style="margin-top:14px">
+          演示项目：账号与密码以明文保存在本机 localStorage，只用于课程展示。
+          真实站点必须放到服务端，密码加密存储并加会话校验。
+        </p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <strong style="color:var(--ink);font-family:var(--font-serif);letter-spacing:.06em">闲淘二手</strong>
+      <span style="margin-left:8px">校园闲置交易平台 · Web 课程作业</span>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="publish.html">发布闲置</a>
+      <a href="orders.html">我的订单</a>
+      <a href="wallet.html">充值中心</a>
+      <a href="admin.html" data-admin-only>后台管理</a>
+      <button type="button" data-open-assist>联系小助手</button>
+    </div>
+    <div class="footer-note">演示项目，不涉及真实交易与支付。</div>
+  </div>
+</footer>
+
+<script src="cloud.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
