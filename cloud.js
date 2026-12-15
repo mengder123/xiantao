@@ -9,8 +9,8 @@
    没填（留空）时网站照常运行，但数据只存在本机浏览器里。
    ============================================================ */
 
-var SUPABASE_URL = ""; /* 例：https://abcdefghijk.supabase.co */
-var SUPABASE_KEY = ""; /* 例：eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9... */
+var SUPABASE_URL = "https://barjbsuafxoautomomp.supabase.co";
+var SUPABASE_KEY = "sb_publishable_xVCw6qy_zlz0euQlEWYfkQ_VntK2SFa";
 
 (function () {
   function ready() {
@@ -20,9 +20,10 @@ var SUPABASE_KEY = ""; /* 例：eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9... */
   function headers(extra) {
     var h = {
       apikey: SUPABASE_KEY,
-      Authorization: "Bearer " + SUPABASE_KEY,
       "Content-Type": "application/json"
     };
+    /* 老式 anon JWT 需要再带一个 Bearer；新版 sb_publishable_ 密钥只用 apikey 头 */
+    if (/^eyJ/.test(SUPABASE_KEY)) h.Authorization = "Bearer " + SUPABASE_KEY;
     for (var k in extra) {
       if (Object.prototype.hasOwnProperty.call(extra, k)) h[k] = extra[k];
     }
