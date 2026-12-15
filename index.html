@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>闲淘二手 - 校园闲置交易</title>
+<meta name="description" content="校园二手交易：闲置数码、教材、生活用品，校内面交，当天可约。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d5f47'/%3E%3Cpath d='M9 11h14l-1.4 12.2a2 2 0 0 1-2 1.8H12.4a2 2 0 0 1-2-1.8L9 11z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13 11V9a3 3 0 0 1 6 0v2' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+
+<!-- ===== 顶部工具条 ===== -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar-left">
+      <span>校园内面交 · 今天有 12 件新闲置</span>
+    </div>
+    <div class="topbar-left">
+      <a href="publish.html">我要卖</a>
+      <span>·</span>
+      <a href="admin.html" data-admin-only>后台管理</a>
+      <span>·</span>
+      <span class="topbar-user" data-top-user></span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 头部 ===== -->
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 8h16l-1.3 11.2a2 2 0 0 1-2 1.8H7.3a2 2 0 0 1-2-1.8L4 8z"/>
+          <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+        </svg>
+      </span>
+      <span class="brand-name">闲淘二手<span class="brand-sub">CAMPUS MARKET</span></span>
+    </a>
+
+    <form class="search" id="searchForm" role="search">
+      <input type="text" id="searchInput" placeholder="搜鼠标、教材、耳机…" aria-label="搜索闲置">
+      <button class="search-btn" type="submit">搜索</button>
+    </form>
+
+    <nav class="nav" aria-label="主导航">
+      <a class="nav-link is-active" href="index.html">首页</a>
+      <a class="nav-link" href="orders.html">订单</a>
+      <a class="nav-link" href="wallet.html">钱包</a>
+      <a class="nav-link nav-fav" href="#" data-open-fav>收藏<span class="count-dot" data-fav-count style="display:none">0</span></a>
+      <a class="nav-link" href="login.html" data-nav-user>登录</a>
+      <a class="btn-publish" href="publish.html">发布闲置</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i>只做校内交易 · 面交免运费</span>
+        <h1>把闲置，<br>交给<em>下一个人</em></h1>
+        <p class="hero-sub">
+          宿舍里落灰的鼠标、用不上的支架、只翻过两页的教材，都还有人需要。
+          不用寄快递，约个时间在楼下就成交。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#goods">
+            看看有什么
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </a>
+          <a class="btn btn-ghost" href="publish.html">发布我的闲置</a>
+        </div>
+      </div>
+
+      <div class="tag-stack" aria-hidden="true">
+        <div class="price-tag tag-1">
+          <div class="tag-good">罗技无线鼠标 · 九成新</div>
+          <div class="tag-price">¥25<small>已成交</small></div>
+        </div>
+        <div class="price-tag tag-2">
+          <div class="tag-good">铝合金笔记本支架</div>
+          <div class="tag-price">¥12<small>面交</small></div>
+        </div>
+        <div class="price-tag tag-3">
+          <div class="tag-good">QCY 蓝牙耳机</div>
+          <div class="tag-price">¥45<small>3 人想要</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b>12</b><span>在售闲置</span></div>
+        <div class="stat"><b>2.1</b><span>平均成交天数</span></div>
+        <div class="stat"><b>96%</b><span>买家好评率</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 商品列表 ===== -->
+  <section class="section" id="goods">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title">全部闲置</h2>
+        <span class="section-note" id="resultTip">共 12 件 · 每页 4 件</span>
+      </div>
+
+      <div class="filters">
+        <button class="chip on" type="button" data-cat="全部">全部</button>
+        <button class="chip" type="button" data-cat="数码">数码</button>
+        <button class="chip" type="button" data-cat="教材">教材</button>
+        <button class="chip" type="button" data-cat="生活">生活</button>
+        <div class="filters-right">
+          <label class="sr-only" for="sortSel">排序方式</label>
+          <select class="select" id="sortSel">
+            <option value="default">默认顺序</option>
+            <option value="price-asc">价格从低到高</option>
+            <option value="price-desc">价格从高到低</option>
+            <option value="hot">最受欢迎</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid" id="goodsGrid"></div>
+      <div class="pager" id="pager"></div>
+    </div>
+  </section>
+
+  <!-- ===== 我发布的 ===== -->
+  <section class="section" id="postedSection" style="display:none">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title">我发布的</h2>
+        <a class="section-note" href="admin.html" data-admin-only>去后台管理</a>
+      </div>
+      <div class="grid" id="postedGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== 社区评价 ===== -->
+  <section class="section" id="reviews">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title">社区评价</h2>
+        <span class="section-note">来自最近的真实成交</span>
+      </div>
+
+      <div class="reviews" id="reviewWrap">
+        <div id="reviewList" style="display:contents"></div>
+        <aside class="reviews-aside">
+          <h3>这些评价可以改</h3>
+          <p id="reviewAsideNote">
+            首页这两条评价是示例数据，存在浏览器本地。
+            进后台就能改昵称、星级和内容，保存后首页立刻同步。
+          </p>
+          <a class="btn" href="admin.html" data-admin-only>打开后台管理</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <strong style="color:var(--ink);font-family:var(--font-serif);letter-spacing:.06em">闲淘二手</strong>
+      <span style="margin-left:8px">校园闲置交易平台 · Web 课程作业</span>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="publish.html">发布闲置</a>
+      <a href="orders.html">我的订单</a>
+      <a href="wallet.html">充值中心</a>
+      <a href="admin.html" data-admin-only>后台管理</a>
+      <button type="button" data-open-assist>联系小助手</button>
+    </div>
+    <div class="footer-note">演示项目，不涉及真实交易与支付。</div>
+  </div>
+</footer>
+
+<script src="cloud.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
