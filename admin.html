@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>后台管理 - 闲淘二手</title>
+<meta name="description" content="管理社区评价与自己发布的商品。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d5f47'/%3E%3Cpath d='M9 11h14l-1.4 12.2a2 2 0 0 1-2 1.8H12.4a2 2 0 0 1-2-1.8L9 11z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13 11V9a3 3 0 0 1 6 0v2' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="admin">
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar-left"><span>后台管理 · 数据存在浏览器本地</span></div>
+    <div class="topbar-left">
+      <a href="index.html">回首页</a>
+      <span>·</span>
+      <a href="publish.html">发布闲置</a>
+      <span>·</span>
+      <span class="topbar-user" data-top-user></span>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 8h16l-1.3 11.2a2 2 0 0 1-2 1.8H7.3a2 2 0 0 1-2-1.8L4 8z"/>
+          <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+        </svg>
+      </span>
+      <span class="brand-name">闲淘二手<span class="brand-sub">CAMPUS MARKET</span></span>
+    </a>
+
+    <form class="search" id="searchForm" role="search" action="index.html">
+      <input type="text" id="searchInput" placeholder="搜鼠标、教材、耳机…" aria-label="搜索闲置">
+      <button class="search-btn" type="submit">搜索</button>
+    </form>
+
+    <nav class="nav" aria-label="主导航">
+      <a class="nav-link" href="index.html">首页</a>
+      <a class="nav-link" href="orders.html">订单</a>
+      <a class="nav-link" href="wallet.html">钱包</a>
+      <a class="nav-link nav-fav" href="#" data-open-fav>收藏<span class="count-dot" data-fav-count style="display:none">0</span></a>
+      <a class="nav-link" href="login.html" data-nav-user>登录</a>
+      <a class="btn-publish" href="publish.html">发布闲置</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <!-- 社区评价管理 -->
+    <div class="admin-head">
+      <h2 class="section-title">社区评价管理</h2>
+      <span class="badge-soft">首页同步显示</span>
+      <span class="section-note">改完点底部「保存评价」，刷新首页即可看到。</span>
+    </div>
+
+    <div id="reviewEditor"></div>
+
+    <div class="form-actions" style="margin-top:4px">
+      <button class="btn btn-ghost" type="button" id="addReview">+ 新增一条评价</button>
+      <button class="btn btn-ghost" type="button" id="resetReviews">恢复默认两条</button>
+    </div>
+
+    <div class="section-divider" style="margin:26px 0"></div>
+
+    <!-- 我发布的商品 -->
+    <div class="admin-head">
+      <h2 class="section-title">我发布的商品</h2>
+      <span class="section-note">可以改标题和价格，改完自动生效。</span>
+    </div>
+    <div id="postedAdmin"></div>
+
+    <div class="section-divider" style="margin:26px 0"></div>
+
+    <!-- 账号管理 -->
+    <div class="admin-head">
+      <h2 class="section-title">账号管理</h2>
+      <span class="badge-soft">仅站长账号可用</span>
+      <span class="section-note">可以改余额、重置密码、冻结或删除账号。</span>
+    </div>
+    <div id="usersAdmin"></div>
+
+    <form class="panel" id="addUserForm" style="margin-top:12px">
+      <h3>新建一个账号</h3>
+      <div class="row-2">
+        <div class="field"><label for="nuNick">昵称</label><input class="input" id="nuNick" type="text" placeholder="例如：赵同学"></div>
+        <div class="field"><label for="nuAccount">登录账号</label><input class="input" id="nuAccount" type="text" placeholder="英文或数字，2 位以上"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label for="nuPwd">初始密码</label><input class="input" id="nuPwd" type="text" placeholder="至少 4 位"></div>
+        <div class="field"><label for="nuRole">角色</label>
+          <select class="select-full" id="nuRole" disabled><option>普通用户</option></select>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">创建账号</button>
+        <span class="hint" style="margin:0">默认余额 ¥0.00，可以在列表里直接加。后台只有站长账号能进，这里只能建普通账号。</span>
+      </div>
+    </form>
+
+    <div class="section-divider" style="margin:26px 0"></div>
+
+    <!-- 充值记录 -->
+    <div class="admin-head">
+      <h2 class="section-title">充值记录</h2>
+      <span class="badge-soft" id="adminBal">待确认 0 笔</span>
+      <span class="section-note">核对收款后再点「确认到账」，钱会加到对应账号。</span>
+    </div>
+    <div id="ordersAdmin"></div>
+
+    <section class="panel">
+      <h3>使用说明</h3>
+      <ul class="tips">
+        <li>后台只有站长账号 <span class="kbd">188619046 / 1</span> 能进；其他账号注册后只有下单、充值、看订单的权限，连后台入口都看不到。</li>
+        <li>站长账号不能被删除或冻结，密码固定为 <span class="kbd">1</span>，改不了。</li>
+        <li>账号、余额、订单、评价都保存在浏览器 localStorage 里，换浏览器或清缓存会重置。</li>
+        <li>首页那 12 件商品是演示数据，写在 <span class="kbd">main.js</span> 里，后台不会改动它们。</li>
+        <li>取消勾选「在首页显示」的评价会暂时隐藏，但不会被删除。</li>
+        <li>充值记录要先核对收款，再点「确认到账」，钱才会加到该账号；删除记录不会退回余额。</li>
+        <li>冻结的账号不能下单和充值，登录仍然可以，方便演示。</li>
+        <li>密码是明文存本地，真实项目必须换服务端加密存储 + 会话校验。</li>
+      </ul>
+      <div class="form-actions" style="margin-top:12px">
+        <button class="btn btn-ghost" type="button" id="clearAll">清空我的发布记录</button>
+        <a class="btn btn-ghost" href="index.html">回首页看效果</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- 保存条 -->
+<div class="bar">
+  <div class="wrap">
+    <span class="bar-note">修改只保存在本机浏览器，不会上传到服务器。</span>
+    <button class="btn btn-ghost" type="button" onclick="location.reload()">放弃修改</button>
+    <button class="btn btn-primary" type="button" id="saveReviews">保存评价</button>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <strong style="color:var(--ink);font-family:var(--font-serif);letter-spacing:.06em">闲淘二手</strong>
+      <span style="margin-left:8px">校园闲置交易平台 · Web 课程作业</span>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="publish.html">发布闲置</a>
+      <a href="orders.html">我的订单</a>
+      <a href="wallet.html">充值中心</a>
+      <button type="button" data-open-assist>联系小助手</button>
+    </div>
+    <div class="footer-note">演示项目，不涉及真实交易与支付。</div>
+  </div>
+</footer>
+
+<script src="cloud.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
