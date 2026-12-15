@@ -9,7 +9,7 @@
    没填（留空）时网站照常运行，但数据只存在本机浏览器里。
    ============================================================ */
 
-var SUPABASE_URL = "https://barjbsuafxoautomomp.supabase.co";
+var SUPABASE_URL = "https://barbjnsuafxoautumomp.supabase.co";
 var SUPABASE_KEY = "sb_publishable_xVCw6qy_zlz0euQlEWYfkQ_VntK2SFa";
 
 (function () {
