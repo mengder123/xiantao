@@ -1,7 +1,11 @@
 # 闲淘二手 · 校园闲置交易网站
 
 Web 课程作业项目。纯前端（HTML + CSS + 原生 JS），不用装环境、不用起服务器，双击 `index.html` 就能跑。
-也可以直接用在线链接打开：**https://4mr0x733rt375.doubao.link/app/app_17kzgqjx25t**
+
+在线地址（无水印、可直接分享）：
+- GitHub Pages：**https://mengder123.github.io/xiantao/**
+- 仓库源码：**https://github.com/mengder123/xiantao**
+- 豆包托管（带平台水印，备用）：https://4mr0x733rt375.doubao.link/app/app_17kzgqjx25t
 
 ## 怎么运行
 
