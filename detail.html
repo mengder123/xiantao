@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>商品详情 - 闲淘二手</title>
+<meta name="description" content="查看闲置详情、成色与卖家信息，校内面交。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d5f47'/%3E%3Cpath d='M9 11h14l-1.4 12.2a2 2 0 0 1-2 1.8H12.4a2 2 0 0 1-2-1.8L9 11z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13 11V9a3 3 0 0 1 6 0v2' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="detail">
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar-left"><span>校园内面交 · 当面验货再付款</span></div>
+    <div class="topbar-left">
+      <a href="publish.html">我要卖</a>
+      <span>·</span>
+      <a href="admin.html" data-admin-only>后台管理</a>
+      <span>·</span>
+      <span class="topbar-user" data-top-user></span>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 8h16l-1.3 11.2a2 2 0 0 1-2 1.8H7.3a2 2 0 0 1-2-1.8L4 8z"/>
+          <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+        </svg>
+      </span>
+      <span class="brand-name">闲淘二手<span class="brand-sub">CAMPUS MARKET</span></span>
+    </a>
+
+    <form class="search" id="searchForm" role="search" action="index.html">
+      <input type="text" id="searchInput" placeholder="搜鼠标、教材、耳机…" aria-label="搜索闲置">
+      <button class="search-btn" type="submit">搜索</button>
+    </form>
+
+    <nav class="nav" aria-label="主导航">
+      <a class="nav-link" href="index.html">首页</a>
+      <a class="nav-link" href="orders.html">订单</a>
+      <a class="nav-link" href="wallet.html">钱包</a>
+      <a class="nav-link nav-fav" href="#" data-open-fav>收藏<span class="count-dot" data-fav-count style="display:none">0</span></a>
+      <a class="nav-link" href="login.html" data-nav-user>登录</a>
+      <a class="btn-publish" href="publish.html">发布闲置</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="section-note" style="padding:14px 0 0" aria-label="面包屑">
+      <a href="index.html">首页</a> / <a href="index.html#goods">全部闲置</a> / <span id="crumb">商品详情</span>
+    </nav>
+
+    <div class="detail">
+      <!-- 图集 -->
+      <section class="gallery" aria-label="商品图片">
+        <div class="gallery-main">
+          <img id="gMain" src="tupian/1.jpg" alt="商品图片">
+        </div>
+        <div class="thumbs" id="thumbs"></div>
+      </section>
+
+      <!-- 购买区 -->
+      <section class="buy-box">
+        <h1 class="buy-title" id="dTitle">商品名称</h1>
+
+        <div class="buy-price">
+          <span class="price" id="dPrice">0</span>
+          <span class="price-old" id="dOld">¥0</span>
+          <span class="badge-soft" id="dCond">成色</span>
+        </div>
+
+        <dl class="spec-list">
+          <div class="spec"><dt>分类</dt><dd id="dCat">-</dd></div>
+          <div class="spec"><dt>热度</dt><dd><span id="dViews">-</span> · <span id="dWants">-</span></dd></div>
+          <div class="spec"><dt>交易方式</dt><dd>校内面交，可当面验货</dd></div>
+          <div class="spec"><dt>可约时间</dt><dd>工作日 18:00 后 / 周末全天</dd></div>
+        </dl>
+
+        <div class="seller-card">
+          <span class="avatar" id="dAvatar">卖</span>
+          <div class="seller-info">
+            <div class="seller-name" id="dSeller">卖家</div>
+            <div class="seller-desc" id="dRole">学院 · 楼栋</div>
+          </div>
+          <span class="verified">已实名</span>
+        </div>
+
+        <div class="buy-actions">
+          <button class="btn btn-ghost" type="button" id="detailFav">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 7a3.9 3.9 0 0 1 7 3.6c0 5-7 9.4-7 9.4z"/>
+            </svg>
+            <span id="favText">想要</span>
+          </button>
+          <button class="btn btn-ghost" type="button" id="chatBtn">联系卖家</button>
+          <button class="btn btn-primary" type="button" id="buyBtn">余额购买</button>
+        </div>
+        <p class="buy-hint" id="buyHint"></p>
+      </section>
+    </div>
+
+    <!-- 描述 -->
+    <section class="panel">
+      <h3>物品描述</h3>
+      <p id="dDesc"></p>
+    </section>
+
+    <!-- 交易提示 -->
+    <section class="panel">
+      <h3>交易提示</h3>
+      <ul class="tips">
+        <li>约在图书馆、食堂、宿舍楼下等公共场所，人多的地方更安全。</li>
+        <li>数码类商品当面开机测试，教材类翻一遍确认没有缺页。</li>
+        <li>确认无误再付款，不要提前转账，也不要点击陌生人发来的链接。</li>
+        <li>交易完成后可以到首页留一条社区评价，帮后面的同学判断。</li>
+      </ul>
+    </section>
+
+    <!-- 相似推荐 -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">同类闲置</h2>
+        <a class="section-note" href="index.html">看全部</a>
+      </div>
+      <div class="grid" id="relatedGrid"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <strong style="color:var(--ink);font-family:var(--font-serif);letter-spacing:.06em">闲淘二手</strong>
+      <span style="margin-left:8px">校园闲置交易平台 · Web 课程作业</span>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="publish.html">发布闲置</a>
+      <a href="orders.html">我的订单</a>
+      <a href="wallet.html">充值中心</a>
+      <a href="admin.html" data-admin-only>后台管理</a>
+      <button type="button" data-open-assist>联系小助手</button>
+    </div>
+    <div class="footer-note">演示项目，不涉及真实交易与支付。</div>
+  </div>
+</footer>
+
+<script src="cloud.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
