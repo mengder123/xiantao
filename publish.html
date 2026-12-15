@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>发布闲置 - 闲淘二手</title>
+<meta name="description" content="发布你的闲置物品，校内面交，当天可约。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d5f47'/%3E%3Cpath d='M9 11h14l-1.4 12.2a2 2 0 0 1-2 1.8H12.4a2 2 0 0 1-2-1.8L9 11z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13 11V9a3 3 0 0 1 6 0v2' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="publish">
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar-left"><span>发布免费 · 不抽成 · 约在校内面交</span></div>
+    <div class="topbar-left">
+      <a href="index.html">回首页</a>
+      <span>·</span>
+      <a href="admin.html" data-admin-only>后台管理</a>
+      <span>·</span>
+      <span class="topbar-user" data-top-user></span>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 8h16l-1.3 11.2a2 2 0 0 1-2 1.8H7.3a2 2 0 0 1-2-1.8L4 8z"/>
+          <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+        </svg>
+      </span>
+      <span class="brand-name">闲淘二手<span class="brand-sub">CAMPUS MARKET</span></span>
+    </a>
+
+    <form class="search" id="searchForm" role="search" action="index.html">
+      <input type="text" id="searchInput" placeholder="搜鼠标、教材、耳机…" aria-label="搜索闲置">
+      <button class="search-btn" type="submit">搜索</button>
+    </form>
+
+    <nav class="nav" aria-label="主导航">
+      <a class="nav-link" href="index.html">首页</a>
+      <a class="nav-link" href="orders.html">订单</a>
+      <a class="nav-link" href="wallet.html">钱包</a>
+      <a class="nav-link nav-fav" href="#" data-open-fav>收藏<span class="count-dot" data-fav-count style="display:none">0</span></a>
+      <a class="nav-link" href="login.html" data-nav-user>登录</a>
+      <a class="btn-publish" href="publish.html">发布闲置</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="admin-head">
+      <h2 class="section-title">发布一件闲置</h2>
+      <span class="badge-soft">大约 1 分钟</span>
+    </div>
+
+    <div class="pub-layout">
+    <div class="form-card">
+      <form id="pubForm" novalidate>
+        <div class="field">
+          <label for="pubPhoto">商品图片</label>
+          <label class="upload" for="pubPhoto">
+            <input type="file" id="pubPhoto" accept="image/*">
+            <strong style="display:block;color:var(--ink);font-size:13.5px;margin-bottom:2px">点这里选择一张图片</strong>
+            支持 jpg / png，建议 2MB 以内，横向拍摄更清楚
+          </label>
+          <img class="preview" id="pubPreview" alt="图片预览">
+        </div>
+
+        <div class="field">
+          <label for="pubName">商品名称<span class="req">*</span></label>
+          <input class="input" id="pubName" type="text" maxlength="40" placeholder="例如：罗技无线鼠标 九成新">
+          <div class="error-text"></div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="pubPrice">价格（元）<span class="req">*</span></label>
+            <input class="input" id="pubPrice" type="text" inputmode="decimal" placeholder="例如：25">
+            <div class="error-text"></div>
+          </div>
+          <div class="field">
+            <label for="pubCond">成色</label>
+            <select class="select-full" id="pubCond">
+              <option>全新未拆</option>
+              <option selected>九成新</option>
+              <option>八成新</option>
+              <option>有使用痕迹</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="pubSeller">你的昵称<span class="req">*</span></label>
+            <input class="input" id="pubSeller" type="text" maxlength="12" placeholder="例如：小张">
+            <div class="error-text"></div>
+          </div>
+          <div class="field">
+            <label for="pubContact">联系方式</label>
+            <input class="input" id="pubContact" type="text" maxlength="30" placeholder="微信 / QQ，可留空">
+            <div class="hint">只在交易时给对方看，不会公开展示。</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pubDesc">物品描述</label>
+          <textarea class="textarea" id="pubDesc" rows="4" maxlength="300" placeholder="用了多久、有没有磕碰、配件是否齐全、方便在哪里面交…"></textarea>
+          <div class="hint">写清楚成色和配件，能少一半来回问价。</div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">立即发布</button>
+          <a class="btn btn-ghost" href="index.html">先不发了</a>
+        </div>
+      </form>
+    </div>
+
+    <section class="panel">
+      <h3>发布小建议</h3>
+      <ul class="tips">
+        <li>价格按原价的三到五折定，成色好可以往上抬一点。</li>
+        <li>图片拍两张：整体一张，瑕疵一张，减少见面后的争议。</li>
+        <li>面交地点优先选图书馆门口或宿舍楼下的快递点。</li>
+      </ul>
+      <div class="section-divider" style="margin:14px 0"></div>
+      <h3 style="font-size:15px">发布之后</h3>
+      <p class="hint" style="font-size:12.5px" id="pubAfterHint">商品会出现在首页「我发布的」区域，可以到后台改标题和价格。</p>
+      <div class="form-actions">
+        <a class="btn btn-ghost" href="admin.html" data-admin-only style="min-height:40px;padding:8px 16px;font-size:13.5px">去后台看看</a>
+      </div>
+    </section>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <strong style="color:var(--ink);font-family:var(--font-serif);letter-spacing:.06em">闲淘二手</strong>
+      <span style="margin-left:8px">校园闲置交易平台 · Web 课程作业</span>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="publish.html">发布闲置</a>
+      <a href="orders.html">我的订单</a>
+      <a href="wallet.html">充值中心</a>
+      <a href="admin.html" data-admin-only>后台管理</a>
+      <button type="button" data-open-assist>联系小助手</button>
+    </div>
+    <div class="footer-note">演示项目，不涉及真实交易与支付。</div>
+  </div>
+</footer>
+
+<script src="cloud.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
